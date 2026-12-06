@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archit Mishra | Digital Marketing &amp; Analytics Portfolio</title>
+  <meta name="description" content="Official Digital Marketing, Data Analytics, and Business Portfolio of Archit Mishra — MBA Candidate at Lovely Professional University." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#101a2d',
+              900: '#16233b',
+              800: '#1e2f4f',
+              700: '#283d66',
+              600: '#344f82',
+            },
+            gold: {
+              300: '#f4cf72',
+              400: '#eab843',
+              500: '#dda126',
+              600: '#bf8517',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography and visual accents */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .gold-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .gold-underline::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 3.5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #eab843, #dda126);
+    }
+    /* Modal zoom image transition */
+    #modalImage {
+      transition: transform 0.2s ease-out;
+      transform-origin: center center;
+    }
+    /* Hide scrollbar on filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-gold-500/30 selection:text-gold-300 overflow-x-hidden">
+
+  <!-- ===================== STICKY NAVIGATION BAR ===================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-navy-950/90 border-b border-slate-200 dark:border-navy-700/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-gold-500 text-navy-950 font-black text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+          AM
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm sm:text-base font-extrabold tracking-tight text-navy-950 dark:text-white">Archit Mishra</span>
+          <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Digital Marketing &amp; Analytics</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#numbers" class="hover:text-gold-600 dark:hover:text-gold-400 transition">Metrics</a>
+        <a href="#case-studies" class="hover:text-gold-600 dark:hover:text-gold-400 transition">5-Part Case Studies</a>
+        <a href="#experience" class="hover:text-gold-600 dark:hover:text-gold-400 transition">Experience</a>
+        <a href="#certifications" class="hover:text-gold-600 dark:hover:text-gold-400 transition">Certifications</a>
+        <a href="#skills" class="hover:text-gold-600 dark:hover:text-gold-400 transition">Skills</a>
+        <a href="#education" class="hover:text-gold-600 dark:hover:text-gold-400 transition">Education</a>
+        <a href="#contact" class="hover:text-gold-600 dark:hover:text-gold-400 transition">Contact</a>
+      </nav>
+
+      <!-- Right Actions: Theme Toggle + CTA + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle Light or Dark Theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-navy-700 bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-gold-400 hover:border-gold-500 transition"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs sm:text-sm shadow-sm transition"
+        >
+          Let's Connect
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open Navigation Menu"
+          class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-navy-700 bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-navy-700 bg-white dark:bg-navy-900 px-4 py-4 space-y-1.5">
+      <a href="#numbers" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Metrics</a>
+      <a href="#case-studies" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">5-Part Case Studies</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Experience</a>
+      <a href="#certifications" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Certifications</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Skills</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-navy-800">Education</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-gold-600 dark:text-gold-400 hover:bg-slate-100 dark:hover:bg-navy-800">Contact</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO / INTRODUCTION ===================== -->
+  <section id="home" class="relative overflow-hidden py-14 sm:py-20 bg-gradient-to-b from-slate-100 via-slate-50 to-white dark:from-navy-950 dark:via-navy-900 dark:to-navy-950 border-b border-slate-200 dark:border-navy-800">
+    <!-- Subtle decorative background glow -->
+    <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 left-0 w-80 h-80 rounded-full bg-navy-600/20 blur-3xl"></div>
+
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-600 dark:text-gold-300 text-xs font-bold tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+        MBA Candidate (2026–2028) • Lovely Professional University
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] text-navy-950 dark:text-white">
+        Hi, I’m <span class="text-gold-500">Archit Mishra</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl font-bold text-slate-700 dark:text-slate-200">
+        Digital Marketing, Data Visualisation &amp; Business Operations Enthusiast
+      </p>
+
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
+        Pursuing an MBA at Lovely Professional University after completing my BBA from PSIT College of Higher Education (C.S.J.M. University, Kanpur). I combine hands-on experience in operations and consultative sales at <strong class="text-navy-950 dark:text-white">Zepto</strong> and <strong class="text-navy-950 dark:text-white">Fitelo</strong> with certified skills in Digital Marketing, B2B Marketing, Social Media Trends, Tableau, Power BI, and Advanced Excel.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href="#case-studies"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm shadow-md shadow-gold-500/20 transition"
+        >
+          Explore 5-Part Case Studies
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </a>
+        <a
+          href="#certifications"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-800 hover:border-gold-500 text-navy-950 dark:text-white font-bold text-sm transition"
+        >
+          View 8 Certifications
+        </a>
+        <a
+          href="https://www.linkedin.com/in/archit-mishra-b43198290"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-navy-600 bg-white dark:bg-navy-800 hover:border-gold-500 text-slate-700 dark:text-slate-200 font-semibold text-sm transition"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BY THE NUMBERS / VERIFIED CV METRICS ===================== -->
+  <section id="numbers" aria-label="Verified Portfolio Metrics" class="py-12 sm:py-16 bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Verified CV Snapshot</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-navy-950 dark:text-white mt-1.5">By The Numbers</h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <!-- Metric 1 -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 hover:border-gold-500 p-6 text-center shadow-sm transition">
+          <p class="text-4xl sm:text-5xl font-black text-gold-500">
+            <span class="stat-counter" data-target="8" data-decimals="0">8</span>
+          </p>
+          <p class="text-sm font-extrabold text-navy-950 dark:text-white mt-2">Verified Certifications</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Marketing, Analytics &amp; Management</p>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 hover:border-gold-500 p-6 text-center shadow-sm transition">
+          <p class="text-4xl sm:text-5xl font-black text-navy-950 dark:text-white">
+            <span class="stat-counter" data-target="4" data-decimals="0">4</span>
+          </p>
+          <p class="text-sm font-extrabold text-navy-950 dark:text-white mt-2">Live &amp; Data Projects</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tableau, Power BI, Excel &amp; Word</p>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 hover:border-gold-500 p-6 text-center shadow-sm transition">
+          <p class="text-4xl sm:text-5xl font-black text-gold-500">
+            <span class="stat-counter" data-target="2" data-decimals="0">2</span>
+          </p>
+          <p class="text-sm font-extrabold text-navy-950 dark:text-white mt-2">Industry Internships</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Zepto &amp; Fitelo</p>
+        </div>
+
+        <!-- Metric 4 -->
+        <div class="rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 hover:border-gold-500 p-6 text-center shadow-sm transition">
+          <p class="text-4xl sm:text-5xl font-black text-navy-950 dark:text-white">
+            <span class="stat-counter" data-target="7.29" data-decimals="2">7.29</span>
+          </p>
+          <p class="text-sm font-extrabold text-navy-950 dark:text-white mt-2">BBA CGPA</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">C.S.J.M. University • Pursuing MBA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== THE 5-PART CASE STUDY PORTFOLIO SECTION ===================== -->
+  <section id="case-studies" class="py-16 sm:py-20 bg-navy-900 text-white border-b border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-400 mb-2">Projects / Live Projects</span>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white gold-underline">
+          The 5-Part Case Study for Every Portfolio Piece
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 mt-7">
+          Select any of my 4 verified CV projects below to explore its structured breakdown across <strong class="text-gold-300">Goal, Plan, Work, Result, and Lesson</strong>.
+        </p>
+      </div>
+
+      <!-- Interactive Project Selector Tabs -->
+      <div id="projectTabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Active Project Header Strip -->
+      <div id="activeProjectBanner" class="rounded-2xl bg-navy-800/90 border border-navy-600/80 p-5 sm:p-6 mb-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span id="activeProjectCategory" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30 mb-2"></span>
+          <h3 id="activeProjectTitle" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+        </div>
+        <div id="activeProjectTools" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- 5-Part Numbered Grid: 3 Cards on Top Row + 2 Centered Cards on Bottom Row -->
+      <div id="caseStudyGrid" class="space-y-5">
+        <!-- Top Row: 1 Goal, 2 Plan, 3 Work -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Step 1: Goal -->
+          <article class="rounded-2xl bg-navy-800 border border-navy-700/90 hover:border-gold-500/70 p-6 shadow-lg transition">
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <span class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-black text-lg flex items-center justify-center shrink-0 shadow">1</span>
+              <h4 class="text-xl font-extrabold text-white">Goal</h4>
+            </div>
+            <p id="csGoal" class="text-sm sm:text-[15px] text-slate-200 leading-relaxed"></p>
+          </article>
+
+          <!-- Step 2: Plan -->
+          <article class="rounded-2xl bg-navy-800 border border-navy-700/90 hover:border-gold-500/70 p-6 shadow-lg transition">
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <span class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-black text-lg flex items-center justify-center shrink-0 shadow">2</span>
+              <h4 class="text-xl font-extrabold text-white">Plan</h4>
+            </div>
+            <p id="csPlan" class="text-sm sm:text-[15px] text-slate-200 leading-relaxed"></p>
+          </article>
+
+          <!-- Step 3: Work -->
+          <article class="rounded-2xl bg-navy-800 border border-navy-700/90 hover:border-gold-500/70 p-6 shadow-lg transition">
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <span class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-black text-lg flex items-center justify-center shrink-0 shadow">3</span>
+              <h4 class="text-xl font-extrabold text-white">Work</h4>
+            </div>
+            <p id="csWork" class="text-sm sm:text-[15px] text-slate-200 leading-relaxed"></p>
+          </article>
+        </div>
+
+        <!-- Bottom Row: 4 Result, 5 Lesson -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+          <!-- Step 4: Result -->
+          <article class="rounded-2xl bg-navy-800 border border-navy-700/90 hover:border-gold-500/70 p-6 shadow-lg transition">
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <span class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-black text-lg flex items-center justify-center shrink-0 shadow">4</span>
+              <h4 class="text-xl font-extrabold text-white">Result</h4>
+            </div>
+            <p id="csResult" class="text-sm sm:text-[15px] text-slate-200 leading-relaxed"></p>
+          </article>
+
+          <!-- Step 5: Lesson -->
+          <article class="rounded-2xl bg-navy-800 border border-navy-700/90 hover:border-gold-500/70 p-6 shadow-lg transition">
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <span class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-black text-lg flex items-center justify-center shrink-0 shadow">5</span>
+              <h4 class="text-xl font-extrabold text-white">Lesson</h4>
+            </div>
+            <p id="csLesson" class="text-sm sm:text-[15px] text-slate-200 leading-relaxed"></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE (INTERNSHIPS) ===================== -->
+  <section id="experience" class="py-16 sm:py-20 bg-slate-50 dark:bg-navy-950 border-b border-slate-200 dark:border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Professional Experience</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-navy-950 dark:text-white mt-1.5">Internships</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Internship 1: Fitelo -->
+        <article class="rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-6 sm:p-8 shadow-sm hover:border-gold-500 transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-xl font-extrabold text-navy-950 dark:text-white">Sales Consultant</h3>
+                <p class="text-gold-600 dark:text-gold-400 font-bold text-sm mt-0.5">Fitelo</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-600 dark:text-gold-300 border border-gold-500/30">
+                25 May 2026 – 23 June 2026
+              </span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>Connected with prospective clients to understand their fitness and wellness goals and recommend suitable programs.</li>
+              <li>Followed up on leads through calls and messages to convert enquiries into sales.</li>
+              <li>Maintained lead and client records and met assigned sales targets.</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-200 dark:border-navy-700">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Skills Learned</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Sales &amp; Negotiation</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Lead Conversion</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Client Communication</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Customer Relationship Management</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Internship 2: Zepto -->
+        <article class="rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-6 sm:p-8 shadow-sm hover:border-gold-500 transition flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-xl font-extrabold text-navy-950 dark:text-white">Store Manager</h3>
+                <p class="text-gold-600 dark:text-gold-400 font-bold text-sm mt-0.5">Zepto</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-500/15 text-gold-600 dark:text-gold-300 border border-gold-500/30">
+                19 Dec 2025 – 05 Jan 2026
+              </span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>Managed day-to-day store operations, ensuring smooth order fulfilment and on-time delivery targets.</li>
+              <li>Supervised and coordinated the store team, including shift planning, task allocation and performance follow-up.</li>
+              <li>Monitored inventory levels, stock accuracy and replenishment to reduce stock-outs and wastage.</li>
+              <li>Tracked operational and sales data to identify gaps and improve store performance.</li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-200 dark:border-navy-700">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Skills Learned</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Team Management</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Inventory Management</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Operations</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Decision Making</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Customer Service</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CERTIFICATIONS (8 CV CERTIFICATES) ===================== -->
+  <section id="certifications" class="py-16 sm:py-20 bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Credentials</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-navy-950 dark:text-white mt-1.5">Certifications (8)</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
+          Verified certifications listed in my CV across Marketing, Data &amp; Analytics, and Management.
+        </p>
+      </div>
+
+      <!-- Search & Category Filter Controls -->
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
+        <!-- Search Box -->
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input
+            id="certSearchInput"
+            type="text"
+            placeholder="Search certificates..."
+            aria-label="Search certificates"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-gold-500 transition"
+          />
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="certFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-category="All" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-gold-500 text-navy-950 transition">All (8)</button>
+          <button type="button" data-category="Marketing" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-navy-700 hover:border-gold-500 transition">Marketing (3)</button>
+          <button type="button" data-category="Data & Analytics" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-navy-700 hover:border-gold-500 transition">Data &amp; Analytics (3)</button>
+          <button type="button" data-category="Management" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-navy-700 hover:border-gold-500 transition">Management (2)</button>
+        </div>
+      </div>
+
+      <!-- Certificates Card Grid -->
+      <div id="certificatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated automatically on page load -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="certEmptyState" class="hidden text-center py-12 rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 mt-4">
+        <p class="text-sm font-bold text-slate-700 dark:text-slate-200">No certificates match your search.</p>
+        <button id="resetCertFilterBtn" type="button" class="mt-3 px-4 py-2 rounded-xl bg-gold-500 text-navy-950 text-xs font-bold">
+          Reset Search &amp; Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS SUMMARY ===================== -->
+  <section id="skills" class="py-16 sm:py-20 bg-slate-50 dark:bg-navy-950 border-b border-slate-200 dark:border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Core Competencies</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-navy-950 dark:text-white mt-1.5">Skills Summary</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Tools / Platforms -->
+        <div class="rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-black text-sm flex items-center justify-center">01</span>
+            <h3 class="text-lg font-extrabold text-navy-950 dark:text-white">Tools &amp; Platforms</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">MS Excel</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Tableau</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Power BI</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">MS Word</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">MS PowerPoint</span>
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-black text-sm flex items-center justify-center">02</span>
+            <h3 class="text-lg font-extrabold text-navy-950 dark:text-white">Technical Skills</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Advanced Excel</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Data Visualisation</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Product Management</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Supply Chain Management</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Human Resource Measurement</span>
+          </div>
+        </div>
+
+        <!-- Power Skills -->
+        <div class="rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-black text-sm flex items-center justify-center">03</span>
+            <h3 class="text-lg font-extrabold text-navy-950 dark:text-white">Power Skills</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Creativity</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Analytical Thinking</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Adaptability &amp; Learning Agility</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Leadership &amp; Initiative</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-navy-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-navy-700">Customer Centric Mindset</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION & CO-CURRICULAR ACTIVITIES ===================== -->
+  <section id="education" class="py-16 sm:py-20 bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-navy-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Education Timeline -->
+      <div class="lg:col-span-7">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Academic Background</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-navy-950 dark:text-white mt-1.5 mb-6">Education</h2>
+
+        <div class="space-y-4">
+          <div class="rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-base text-navy-950 dark:text-white">Master of Business Administration (Pursuing)</h3>
+              <p class="text-sm font-semibold text-gold-600 dark:text-gold-400">Lovely Professional University • Phagwara, Punjab</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 dark:text-gold-300 w-fit">2026 – 2028</span>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-base text-navy-950 dark:text-white">Bachelor of Business Administration (BBA)</h3>
+              <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">PSIT College of Higher Education • Kanpur, U.P. (C.S.J.M. University)</p>
+              <p class="text-xs font-bold text-gold-600 dark:text-gold-400 mt-1">CGPA: 7.29</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-200 dark:bg-navy-900 text-slate-700 dark:text-slate-300 w-fit">2023 – 2026</span>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-base text-navy-950 dark:text-white">Intermediate (ISC)</h3>
+              <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">St. Thomas School • Percentage: 76%</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-200 dark:bg-navy-900 text-slate-700 dark:text-slate-300 w-fit">2022 – 2023</span>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-base text-navy-950 dark:text-white">High School (ICSE)</h3>
+              <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">St. Thomas School • Percentage: 80%</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-200 dark:bg-navy-900 text-slate-700 dark:text-slate-300 w-fit">2020 – 2021</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra-Curricular / Co-Curricular Activities -->
+      <div class="lg:col-span-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Engagement</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-navy-950 dark:text-white mt-1.5 mb-6">Activities &amp; Events</h2>
+
+        <div class="rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 p-6 space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold-500 text-navy-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <p class="text-sm text-slate-700 dark:text-slate-200">Attended International Conference <strong>ICONSDG2025</strong> on Sustainable Development Goals.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold-500 text-navy-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <p class="text-sm text-slate-700 dark:text-slate-200">Attended <strong>"India: A $5 Trillion Economy"</strong> at PSIT College of Higher Education.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold-500 text-navy-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <p class="text-sm text-slate-700 dark:text-slate-200">Participated in <strong>"Case Crucible"</strong>, a Case Study Competition.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold-500 text-navy-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <p class="text-sm text-slate-700 dark:text-slate-200">Participated in <strong>"AWAHAN"</strong> Tech event and <strong>"BOOK O SKIT"</strong> event.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold-500 text-navy-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <p class="text-sm text-slate-700 dark:text-slate-200"><strong>Volunteer</strong> — Ignitia 2K25 Event.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT SECTION ===================== -->
+  <section id="contact" class="py-16 sm:py-20 bg-navy-950 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Get In Touch</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-white mt-1.5">Let’s Connect</h2>
+        <p class="text-sm text-slate-300 mt-2">
+          Open to Digital Marketing, Analytics, Operations, and Business opportunities. Reach out directly via email, phone, or LinkedIn.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Email Card -->
+        <div class="rounded-2xl bg-navy-800 border border-navy-700 hover:border-gold-500 p-6 transition flex flex-col justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">Email</p>
+            <a href="mailto:archit.mishra9632@gmail.com" class="text-sm sm:text-base font-bold text-white break-all hover:text-gold-300 transition">
+              archit.mishra9632@gmail.com
+            </a>
+          </div>
+          <button
+            type="button"
+            onclick="copyToClipboard('archit.mishra9632@gmail.com', 'Email copied!')"
+            class="w-fit px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-xs font-bold text-slate-200 border border-navy-600 transition"
+          >
+            Copy Email
+          </button>
+        </div>
+
+        <!-- Mobile Card -->
+        <div class="rounded-2xl bg-navy-800 border border-navy-700 hover:border-gold-500 p-6 transition flex flex-col justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">Mobile</p>
+            <a href="tel:+917985988226" class="text-sm sm:text-base font-bold text-white hover:text-gold-300 transition">
+              +91-7985988226
+            </a>
+          </div>
+          <button
+            type="button"
+            onclick="copyToClipboard('+91-7985988226', 'Phone number copied!')"
+            class="w-fit px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-xs font-bold text-slate-200 border border-navy-600 transition"
+          >
+            Copy Number
+          </button>
+        </div>
+
+        <!-- LinkedIn Card -->
+        <div class="rounded-2xl bg-navy-800 border border-navy-700 hover:border-gold-500 p-6 transition flex flex-col justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">LinkedIn</p>
+            <a
+              href="https://www.linkedin.com/in/archit-mishra-b43198290"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm sm:text-base font-bold text-white break-all hover:text-gold-300 transition"
+            >
+              linkedin.com/in/archit-mishra-b43198290
+            </a>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/archit-mishra-b43198290"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-fit px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-extrabold transition"
+          >
+            Visit Profile ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="mt-14 pt-6 border-t border-navy-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>© <span id="currentYear"></span> Archit Mishra. All rights reserved.</p>
+        <p>Built for GitHub Pages • Verified CV Portfolio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOAST NOTIFICATION (REPLACES alert()) ===================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-xs sm:text-sm shadow-xl"
+  ></div>
+
+  <!-- ===================== PORTFOLIO JAVASCRIPT ===================== -->
+  <script>
+    // ===================== 1. VERIFIED CV PROJECTS IN 5-PART CASE STUDY FORMAT =====================
+    const CASE_STUDIES = [
+      {
+        id: "ipl-analytics",
+        title: "IPL Data Analytics",
+        category: "Data Visualisation",
+        tools: ["Tableau", "Power BI"],
+        goal: "Build clear, interactive dashboards to uncover team, player, and match performance trends across IPL datasets.",
+        plan: "Organised match and player statistics for visual storytelling, selecting Tableau and Power BI to support multi-metric filtering and side-by-side comparisons.",
+        work: "Designed structured charts, KPI views, and interactive drill-down dashboards using Tableau and Power BI.",
+        result: "Delivered an end-to-end sports analytics project demonstrating proficiency in Tableau and Power BI (listed under Projects / Live Projects in CV).",
+        lesson: "Pairing clean visual hierarchy with focused KPIs makes complex datasets immediately actionable for non-technical audiences."
+      },
+      {
+        id: "blinkit-sales",
+        title: "Blinkit Sales & Ratings Analysis",
+        category: "Business & Retail Analytics",
+        tools: ["Data Visualisation", "Analytics"],
+        goal: "Evaluate quick-commerce sales patterns and customer ratings to understand product performance and shopper preferences.",
+        plan: "Structured the analysis around retail metrics—sales distribution, item categories, and customer rating trends—to mirror real quick-commerce decision-making.",
+        work: "Cleaned and analysed Blinkit sales and ratings data to highlight top-performing categories and rating drivers.",
+        result: "Produced a structured Sales & Ratings Analysis project complementing hands-on quick-commerce store operations experience at Zepto.",
+        lesson: "Connecting customer ratings directly with inventory and category sales reveals where operational improvements can boost satisfaction."
+      },
+      {
+        id: "excel-simulation",
+        title: "Excel Skills Job Simulation",
+        category: "Spreadsheet & Business Analysis",
+        tools: ["MS Excel", "Advanced Excel"],
+        goal: "Apply practical Advanced Excel workflows to solve structured business reporting and analytical tasks.",
+        plan: "Selected spreadsheet modelling, formulas, and structured data summaries to ensure accuracy, repeatability, and clear executive presentation.",
+        work: "Completed data cleaning, formula-driven calculations, and summary views inside MS Excel.",
+        result: "Completed the Excel Skills Job Simulation (verified in CV), strengthening readiness for data-driven marketing and operations roles.",
+        lesson: "Standardising raw inputs and validating formulas early prevents downstream reporting errors and saves analysis time."
+      },
+      {
+        id: "social-report",
+        title: "Social Report: Study on Untouchability and Its Growth in India",
+        category: "Research & Content Creation",
+        tools: ["MS Word", "Research & Reporting"],
+        goal: "Research and document the historical context, social impact, and evolving trends of untouchability in India in a structured report.",
+        plan: "Defined a clear research outline covering background, contributing factors, and key observations tailored for academic and social-awareness readers.",
+        work: "Compiled, structured, and formatted the complete social study report using MS Word with clear headings and readable presentation.",
+        result: "Delivered a comprehensive written research report (listed in CV) demonstrating structured analytical thinking and long-form content creation.",
+        lesson: "Clear editorial structure and evidence-backed writing are essential when communicating sensitive social topics effectively."
+      }
+    ];
+
+    let activeProjectId = CASE_STUDIES[0].id;
+
+    function renderProjectTabs() {
+      const container = document.getElementById("projectTabs");
+      if (!container) return;
+      container.innerHTML = "";
+      CASE_STUDIES.forEach((proj, idx) => {
+        const isActive = proj.id === activeProjectId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isActive
+          ? "px-4 py-2.5 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-xs sm:text-sm shadow-md transition"
+          : "px-4 py-2.5 rounded-xl bg-navy-800 text-slate-200 border border-navy-700 hover:border-gold-500 font-semibold text-xs sm:text-sm transition";
+        btn.textContent = `${idx + 1}. ${proj.title}`;
+        btn.addEventListener("click", () => {
+          activeProjectId = proj.id;
+          renderProjectTabs();
+          renderActiveCaseStudy();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderActiveCaseStudy() {
+      const proj = CASE_STUDIES.find((p) => p.id === activeProjectId) || CASE_STUDIES[0];
+      document.getElementById("activeProjectCategory").textContent = proj.category;
+      document.getElementById("activeProjectTitle").textContent = proj.title;
+
+      const toolsWrap = document.getElementById("activeProjectTools");
+      toolsWrap.innerHTML = "";
+      proj.tools.forEach((tool) => {
+        const span = document.createElement("span");
+        span.className = "px-3 py-1 rounded-lg bg-navy-950/80 border border-gold-500/40 text-gold-300 text-xs font-bold";
+        span.textContent = tool;
+        toolsWrap.appendChild(span);
+      });
+
+      document.getElementById("csGoal").textContent = proj.goal;
+      document.getElementById("csPlan").textContent = proj.plan;
+      document.getElementById("csWork").textContent = proj.work;
+      document.getElementById("csResult").textContent = proj.result;
+      document.getElementById("csLesson").textContent = proj.lesson;
+    }
+
+    // ===================== 2. VERIFIED 8 CV CERTIFICATIONS =====================
+    const CERTIFICATES = [
+      {
+        id: 1,
+        title: "Digital Marketing Specialist",
+        issuer: "Verified CV Certification",
+        date: "Listed in CV",
+        category: "Marketing",
+        image: "./certificates/certificate-01.png",
+        verifyUrl: ""
+      },
+      {
+        id: 2,
+        title: "Social Media Marketing Trends",
+        issuer: "Verified CV Certification",
+        date: "Listed in CV",
+        category: "Marketing",
+        image: "./certificates/certificate-02.png",
+        verifyUrl: ""
+      },
+      {
+        id: 3,
+        title: "B2B Marketing",
+        issuer: "Verified CV Certification",
+        date: "Listed in CV",
+        category: "Marketing",
+        image: "./certificates/certificate-03.png",
+        verifyUrl: ""
+      },
+      {
+        id: 4,
+        title: "GenAI Powered Data Analytics Job Simulation",
+        issuer: "Verified CV Certification",
+        date: "Listed in CV",
+        category: "Data & Analytics",
+        image: "./certificates/certificate-04.png",
+        verifyUrl: ""
+      },
+      {
+        id: 5,
+        title: "Data Visualisation Using Tableau",
+        issuer: "Verified CV Certification",
+        date: "Listed in CV",
+        category: "Data & Analytics",
+        image: "./certificates/certificate-05.png",
+        verifyUrl: ""
+      },
+      {
+        id: 6,
+        title: "Advanced Excel",
+        issuer: "Verified CV Certification",
+        date: "Listed in CV",
+        category: "Data & Analytics",
+        image: "./certificates/certificate-06.png",
+        verifyUrl: ""
+      },
+      {
+        id: 7,
+        title: "Product Management Course",
+        issuer: "Verified CV Certification",
+        date: "Listed in CV",
+        category: "Management",
+        image: "./certificates/certificate-07.png",
+        verifyUrl: ""
+      },
+      {
+        id: 8,
+        title: "Supply Chain Management",
+        issuer: "Verified CV Certification",
+        date: "Listed in CV",
+        category: "Management",
+        image: "./certificates/certificate-08.png",
+        verifyUrl: ""
+      }
+    ];
+
+    let activeCertCategory = "All";
+    let certSearchQuery = "";
+
+    function renderCertificates() {
+      const grid = document.getElementById("certificatesGrid");
+      const emptyState = document.getElementById("certEmptyState");
+      if (!grid || !emptyState) return;
+      grid.innerHTML = "";
+
+      const filtered = CERTIFICATES.filter((cert) => {
+        const matchesCat = activeCertCategory === "All" || cert.category === activeCertCategory;
+        const q = certSearchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          cert.title.toLowerCase().includes(q) ||
+          cert.issuer.toLowerCase().includes(q) ||
+          cert.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      filtered.forEach((cert) => {
+        const card = document.createElement("article");
+        card.className =
+          "rounded-2xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-navy-700 hover:border-gold-500 p-5 shadow-sm transition flex items-center gap-3.5";
+
+        card.innerHTML = `
+          <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
+            ${cert.id}
+          </span>
+          <h3 class="text-sm sm:text-base font-extrabold text-navy-950 dark:text-white leading-snug">
+            ${cert.title}
+          </h3>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Search input listener
+    document.getElementById("certSearchInput").addEventListener("input", (e) => {
+      certSearchQuery = e.target.value;
+      renderCertificates();
+    });
+
+    // Category filter pill listeners
+    function updateFilterPillStyles() {
+      document.querySelectorAll(".cert-filter-btn").forEach((btn) => {
+        const isActive = btn.dataset.category === activeCertCategory;
+        btn.className = isActive
+          ? "cert-filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-gold-500 text-navy-950 transition"
+          : "cert-filter-btn px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-navy-700 hover:border-gold-500 transition";
+      });
+    }
+
+    document.querySelectorAll(".cert-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCertCategory = btn.dataset.category;
+        updateFilterPillStyles();
+        renderCertificates();
+      });
+    });
+
+    document.getElementById("resetCertFilterBtn").addEventListener("click", () => {
+      activeCertCategory = "All";
+      certSearchQuery = "";
+      document.getElementById("certSearchInput").value = "";
+      updateFilterPillStyles();
+      renderCertificates();
+    });
+
+    // ===================== 3. THEME TOGGLE & MOBILE MENU =====================
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+      });
+    });
+
+    // ===================== 5. CLIPBOARD COPY & TOAST NOTIFICATION =====================
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    function copyToClipboard(text, successMsg) {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast(successMsg || "Copied to clipboard!");
+      } catch (err) {
+        showToast("Unable to copy automatically.");
+      }
+    }
+
+    // ===================== 6. ANIMATED STAT COUNTERS =====================
+    function animateCounters() {
+      const counters = document.querySelectorAll(".stat-counter");
+      counters.forEach((el) => {
+        const target = parseFloat(el.dataset.target || "0");
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        const duration = 900;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+          el.textContent = decimals > 0 ? current.toFixed(decimals) : Math.round(current).toString();
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = decimals > 0 ? target.toFixed(decimals) : target.toString();
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ===================== 7. INITIALIZE ON PAGE LOAD =====================
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      renderProjectTabs();
+      renderActiveCaseStudy();
+      renderCertificates();
+      animateCounters();
+    });
+  </script>
+</body>
+</html>
